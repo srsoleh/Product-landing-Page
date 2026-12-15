@@ -1,0 +1,39 @@
+{
+  "udhaar-safety-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/safety-guard.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "udhaar-auto-format": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/post-edit-check.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "udhaar-stop-lint-build": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./hooks/stop-verify.mjs",
+        "timeout": 25
+      }
+    ]
+  }
+}

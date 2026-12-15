@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Udhaar Khata — An offline-first credit ledger PWA for small shops, powered by PGlite in-browser PostgreSQL and duplicate-safe cloud PostgreSQL sync." />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>Udhaar Khata — Offline-First Credit Ledger for Small Shops</title>
+  <link rel="stylesheet" href="./styles.css?v=14" />
+</head>
+
+<body>
+  <!-- Wolf&Whale-Inspired Brand Pre-Loader Curtain (uses SR Logo) -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <img src="./assets/logo.png" alt="" class="preloader-logo" />
+      <div class="preloader-bar"><span class="preloader-fill"></span></div>
+      <span class="preloader-tag mono">UDHAAR KHATA &middot; BUILT BY SR SOLEH</span>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#demo">Skip to Interactive Ledger</a>
+
+  <!-- Sticky Frosted-Glass Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Udhaar Khata Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2.5" y="2" width="23" height="24" rx="6" fill="url(#uk-grad)" />
+            <path d="M8.5 8.5H19.5M8.5 13.5H19.5M8.5 18.5H14.5" stroke="#faf7f2" stroke-width="2.1"
+              stroke-linecap="round" />
+            <circle cx="18.8" cy="18.5" r="2.5" fill="#fbbf24" />
+            <defs>
+              <linearGradient id="uk-grad" x1="2.5" y1="2" x2="25.5" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#166534" />
+                <stop offset="1" stop-color="#0a2e1a" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Udhaar Khata</span>
+          <span class="brand-tag">build by SR SOLEH</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <a href="#demo">Live Demo</a>
+        <a href="#architecture">How It Works</a>
+        <a href="#schema">SQL Schema</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="status-pill status-online" id="nav-network-pill" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="nav-network-text">Online</span>
+        </div>
+        <a href="#demo" class="btn btn-primary btn-sm header-cta">Launch App</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false"
+          aria-controls="main-nav" aria-label="Toggle navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Flagship Split-Screen Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="figma-sparkles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Forward Deployed Engineering (AI) &middot; Live Offline PWA
+            </p>
+            <h1 id="hero-title" class="reveal-hero">
+              Credit ledger built for <em class="editorial-serif text-gradient">real small shops</em>, even with zero
+              signal.
+            </h1>
+            <p class="hero-subtitle">
+              Replace fragile paper <em>udhaar</em> notebooks with an installable phone app running
+              <strong>PostgreSQL directly in the browser (PGlite)</strong>. Record credit and repayments in seconds
+              with zero internet, then sync safely to <strong>PostgreSQL (Docker / Neon)</strong> when signal returns.
+            </p>
+            <div class="hero-ctas">
+              <a href="#demo" class="btn btn-primary btn-lg">
+                <span>Try Interactive Ledger</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#schema" class="btn btn-secondary btn-lg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                  <path d="M3 12a9 3 0 0 0 18 0" />
+                </svg>
+                <span>Explore SQL Schema</span>
+              </a>
+            </div>
+            <ul class="hero-trust" aria-label="Core guarantees">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Works in Airplane Mode
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                100% Free Open Stack
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Duplicate-Safe SQL Sync
+              </li>
+            </ul>
+          </div>
+
+          <!-- Finx.io-Inspired 3D Fintech Orbital Stage + Android Phone Preview -->
+          <div class="hero-visual" aria-label="Udhaar Khata 3D fintech preview">
+            <div class="finx-3d-stage" id="finx-3d-stage">
+              <!-- Tilted 3D Orbital Rings -->
+              <div class="finx-orbit finx-orbit-outer" aria-hidden="true">
+                <span class="finx-orbit-node"></span>
+              </div>
+              <div class="finx-orbit finx-orbit-inner" aria-hidden="true">
+                <span class="finx-orbit-node finx-orbit-node-gold"></span>
+              </div>
+
+              <!-- 3D Spinning Metallic Rupee Coin (Top-Left) -->
+              <div class="finx-asset finx-coin-wrap" aria-hidden="true">
+                <div class="finx-coin">
+                  <span class="finx-coin-face finx-coin-front mono">Rs</span>
+                  <span class="finx-coin-face finx-coin-back mono">Rs</span>
+                </div>
+              </div>
+
+              <!-- 3D Stacked PostgreSQL Glass Discs (Top-Right) -->
+              <div class="finx-asset finx-db-stack" aria-hidden="true">
+                <span class="finx-db-disc finx-db-disc-3"></span>
+                <span class="finx-db-disc finx-db-disc-2"></span>
+                <span class="finx-db-disc finx-db-disc-1"></span>
+                <span class="finx-db-pulse"></span>
+              </div>
+
+              <!-- 3D Rising Fintech Analytics Bars (Bottom-Left) -->
+              <div class="finx-asset finx-bars-card" aria-hidden="true">
+                <div class="finx-bars">
+                  <span class="finx-bar finx-bar-1"></span>
+                  <span class="finx-bar finx-bar-2"></span>
+                  <span class="finx-bar finx-bar-3"></span>
+                </div>
+              </div>
+
+              <!-- 3D Glassmorphic Sync Shield Gem (Bottom-Right) -->
+              <div class="finx-asset finx-gem-card" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <polyline points="9 12 11 14 15 10"/>
+                </svg>
+              </div>
+
+              <div class="phone-mockup">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-statusbar">
+                <span>9:41</span>
+                <span class="phone-status-icons">
+                  <span class="phone-offline-tag">OFFLINE READY</span>
+                  <span>100%</span>
+                </span>
+              </div>
+
+              <div class="phone-app-header">
+                <div>
+                  <span class="phone-app-kicker">Shop Ledger</span>
+                  <strong class="phone-app-title">Udhaar Khata</strong>
+                </div>
+                <span class="phone-sync-dot">Local PG</span>
+              </div>
+
+              <div class="phone-balance-card">
+                <span class="phone-bal-label">Total Outstanding Udhaar</span>
+                <strong class="phone-bal-amount mono">Rs. 4,200</strong>
+                <span class="phone-bal-meta">5 customers &middot; SQL calculated live</span>
+              </div>
+
+              <div class="phone-nl-bar">
+                <span class="phone-nl-spark" aria-hidden="true">&#10024;</span>
+                <span>"Ali took flour for 500"</span>
+              </div>
+
+              <div class="phone-list">
+                <div class="phone-row">
+                  <div class="phone-avatar av-green">AL</div>
+                  <div class="phone-row-info">
+                    <strong>Ali</strong>
+                    <span>10kg flour &middot; 2m ago</span>
+                  </div>
+                  <div class="phone-row-amt amt-due mono">Rs. 1,550</div>
+                </div>
+                <div class="phone-row">
+                  <div class="phone-avatar av-amber">FA</div>
+                  <div class="phone-row-info">
+                    <strong>Fatima</strong>
+                    <span>Paid Rs. 1,200 &middot; Today</span>
+                  </div>
+                  <div class="phone-row-amt amt-due mono">Rs. 1,250</div>
+                </div>
+                <div class="phone-row">
+                  <div class="phone-avatar av-slate">BI</div>
+                  <div class="phone-row-info">
+                    <strong>Bilal</strong>
+                    <span>Sugar &amp; tea &middot; Unsynced</span>
+                  </div>
+                  <div class="phone-row-amt amt-due mono">Rs. 900</div>
+                </div>
+              </div>
+
+              <div class="phone-actions">
+                <a href="#demo" class="phone-btn phone-btn-credit">+ Give Udhaar</a>
+                <a href="#demo" class="phone-btn phone-btn-pay">+ Payment</a>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Elevated Key Metrics Strip -->
+        <div class="metrics-strip" aria-label="Key project targets">
+          <article class="metric-card">
+            <div class="metric-icon icon-forest" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+            </div>
+            <div class="metric-body">
+              <span class="metric-value">0s</span>
+              <span class="metric-label">Offline Latency</span>
+              <span class="metric-detail">Local PGlite reads &amp; writes</span>
+            </div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon icon-terracotta" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <div class="metric-body">
+              <span class="metric-value">&lt;15s</span>
+              <span class="metric-label">Entry Target</span>
+              <span class="metric-detail">Faster than paper notebooks</span>
+            </div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon icon-emerald" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div class="metric-body">
+              <span class="metric-value">100%</span>
+              <span class="metric-label">Free Stack</span>
+              <span class="metric-detail">PWA + PGlite + Cloud PG Free</span>
+            </div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon icon-amber" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                <path d="M16 16h5v5" />
+              </svg>
+            </div>
+            <div class="metric-body">
+              <span class="metric-value">UUID</span>
+              <span class="metric-label">Conflict-Safe Sync</span>
+              <span class="metric-detail">Idempotent SQL upserts</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wolf&Whale-Style Kinetic Marquee Band -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>OFFLINE-FIRST PWA</span><span class="marquee-sep">&#10022;</span>
+        <span>PGLITE WASM POSTGRESQL</span><span class="marquee-sep">&#10022;</span>
+        <span>0MS LOCAL WRITES</span><span class="marquee-sep">&#10022;</span>
+        <span>ON CONFLICT (ID) SYNC</span><span class="marquee-sep">&#10022;</span>
+        <span>RS. 0 FOREVER</span><span class="marquee-sep">&#10022;</span>
+        <span>BUILT BY SR SOLEH</span><span class="marquee-sep">&#10022;</span>
+        <span>OFFLINE-FIRST PWA</span><span class="marquee-sep">&#10022;</span>
+        <span>PGLITE WASM POSTGRESQL</span><span class="marquee-sep">&#10022;</span>
+        <span>0MS LOCAL WRITES</span><span class="marquee-sep">&#10022;</span>
+        <span>ON CONFLICT (ID) SYNC</span><span class="marquee-sep">&#10022;</span>
+        <span>RS. 0 FOREVER</span><span class="marquee-sep">&#10022;</span>
+        <span>BUILT BY SR SOLEH</span><span class="marquee-sep">&#10022;</span>
+      </div>
+    </div>
+
+    <!-- Problem vs Solution -->
+    <section class="section section-alt" id="problem-solution" aria-labelledby="ps-title">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <p class="section-kicker">Why Udhaar Khata</p>
+          <h2 id="ps-title">Built for Weak Connectivity and Real Shop Workflows</h2>
+          <p class="section-lead">
+            Small shopkeepers in towns and villages manage daily credit by hand. Existing digital ledger apps assume
+            always-on mobile data, complex onboarding, and paid subscriptions.
+          </p>
+        </div>
+
+        <div class="comparison-grid">
+          <article class="compare-card compare-problem">
+            <div class="compare-head">
+              <span class="compare-icon compare-icon-problem" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="15" y1="9" x2="9" y2="15" />
+                  <line x1="9" y1="9" x2="15" y2="15" />
+                </svg>
+              </span>
+              <div class="compare-badge badge-terracotta">Paper Notebook &amp; Online-Only Apps</div>
+            </div>
+            <h3>Where Credit Tracking Breaks Down</h3>
+            <ul class="compare-list">
+              <li>
+                <strong>No backup when notebooks are lost or damaged:</strong>
+                A spilled drink or misplaced register wipes out months of receivable balances.
+              </li>
+              <li>
+                <strong>Arithmetic errors &amp; disputes:</strong>
+                Manual tallies drift over time, leading to awkward disagreements with regular customers.
+              </li>
+              <li>
+                <strong>Zero visibility into total receivables:</strong>
+                Shopkeepers cannot quickly see total outstanding credit or who is overdue.
+              </li>
+              <li>
+                <strong>Network dependency blocks adoption:</strong>
+                Cloud-only apps stall in areas with weak 3G/4G or require paid plans and accounts.
+              </li>
+            </ul>
+          </article>
+
+          <article class="compare-card compare-solution">
+            <div class="compare-head">
+              <span class="compare-icon compare-icon-solution" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </span>
+              <div class="compare-badge badge-forest">Udhaar Khata (PWA + PGlite)</div>
+            </div>
+            <h3>Local-First Reliability, Cloud Backup</h3>
+            <ul class="compare-list">
+              <li>
+                <strong>Works 100% offline after first load:</strong>
+                Served from device cache via a Service Worker with PostgreSQL running in WebAssembly.
+              </li>
+              <li>
+                <strong>Balances calculated, never stored:</strong>
+                Append-only SQL transactions guarantee every balance matches its exact audit trail.
+              </li>
+              <li>
+                <strong>Instant statements &amp; overdue reminders:</strong>
+                One tap reveals total outstanding receivables, per-customer statements, and follow-ups.
+              </li>
+              <li>
+                <strong>Duplicate-safe cloud sync:</strong>
+                Device-generated UUIDs and idempotent <code>ON CONFLICT</code> upserts survive dropped connections.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Ledger Demo -->
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <p class="section-kicker">Interactive PWA Playground</p>
+          <h2 id="demo-title">Try the Live Udhaar Khata Ledger</h2>
+          <p class="section-lead">
+            Experience the complete offline-first workflow right in your browser. Flip on <strong>Airplane
+              Mode</strong>,
+            type a natural-language entry, record credit or payments, then reconnect to watch idempotent PostgreSQL
+            upserts sync.
+          </p>
+        </div>
+
+        <div class="demo-shell">
+          <!-- Window Chrome Strip -->
+          <div class="demo-window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="window-title mono">pglite://udhaar_khata_local &harr; cloud_postgresql</span>
+            <span class="window-pill">Live Interactive Demo</span>
+          </div>
+
+          <!-- Demo Top Sync Bar -->
+          <div class="demo-topbar">
+            <div class="topbar-left">
+              <label class="offline-toggle" for="offline-mode-toggle">
+                <input type="checkbox" id="offline-mode-toggle" />
+                <span class="toggle-track" aria-hidden="true">
+                  <span class="toggle-thumb"></span>
+                </span>
+                <span class="toggle-label">
+                  <strong>Airplane Mode</strong>
+                  <span id="offline-toggle-hint">Device is online</span>
+                </span>
+              </label>
+
+              <span class="unsynced-badge" id="unsynced-badge" aria-live="polite">0 unsynced</span>
+            </div>
+
+            <div class="topbar-right">
+              <span class="last-synced" id="last-synced-text">Last synced: Just now</span>
+              <button type="button" class="btn btn-primary btn-sm" id="sync-now-btn">
+                Sync to Cloud
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="reset-demo-btn">
+                Reset Demo
+              </button>
+            </div>
+          </div>
+
+          <!-- Toast / Feedback Banner -->
+          <div class="demo-toast" id="demo-toast" role="status" aria-live="polite" hidden></div>
+
+          <!-- Natural Language Quick Entry (Section 5.2) -->
+          <div class="nl-entry-panel">
+            <div class="nl-header">
+              <div>
+                <h3 class="nl-title">Natural-Language Quick Entry</h3>
+                <p class="nl-subtitle">
+                  Optional AI/rule-based extension (Section 5.2): type a short sentence to pre-fill the ledger.
+                  <strong>You always confirm before saving.</strong>
+                </p>
+              </div>
+              <div class="nl-chips" aria-label="Example natural language entries">
+                <button type="button" class="chip" data-nl-example="Ali took flour for 500">Ali took flour for
+                  500</button>
+                <button type="button" class="chip" data-nl-example="Fatima paid 1200">Fatima paid 1200</button>
+                <button type="button" class="chip" data-nl-example="Bilal udhaar 350 sugar">Bilal udhaar 350
+                  sugar</button>
+                <button type="button" class="chip" data-nl-example="Usman returned 800">Usman returned 800</button>
+              </div>
+            </div>
+
+            <div class="nl-input-row">
+              <label class="sr-only" for="nl-input">Enter a credit or payment sentence</label>
+              <input type="text" id="nl-input" class="input-field nl-input"
+                placeholder='Try: "Ali took flour for 500" or "Fatima paid 1200"' autocomplete="off" />
+              <button type="button" class="btn btn-ghost" id="nl-clear-btn">Clear</button>
+            </div>
+
+            <!-- Live Parsed Preview -->
+            <div class="nl-preview" id="nl-preview" hidden>
+              <div class="nl-preview-grid">
+                <div class="nl-field">
+                  <span class="nl-field-label">Customer</span>
+                  <span class="nl-field-value" id="nl-prev-customer">—</span>
+                </div>
+                <div class="nl-field">
+                  <span class="nl-field-label">Entry Type</span>
+                  <span class="nl-field-value" id="nl-prev-type">—</span>
+                </div>
+                <div class="nl-field">
+                  <span class="nl-field-label">Amount</span>
+                  <span class="nl-field-value mono" id="nl-prev-amount">—</span>
+                </div>
+                <div class="nl-field">
+                  <span class="nl-field-label">Item Note</span>
+                  <span class="nl-field-value" id="nl-prev-note">—</span>
+                </div>
+              </div>
+              <div class="nl-preview-actions">
+                <span class="nl-confidence" id="nl-prev-confidence"></span>
+                <button type="button" class="btn btn-primary btn-sm" id="nl-confirm-btn">
+                  Confirm &amp; Save Entry
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Navigation -->
+          <div class="ledger-tabs" role="tablist" aria-label="Ledger views">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-customers"
+              id="tab-customers" data-tab="customers">
+              Customers &amp; Balances <span class="tab-count" id="count-customers">0</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-statement"
+              id="tab-statement" data-tab="statement">
+              Customer Statement
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-reminders"
+              id="tab-reminders" data-tab="reminders">
+              Overdue Reminders <span class="tab-count" id="count-reminders">0</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-synclog"
+              id="tab-synclog" data-tab="synclog">
+              Sync Activity Log <span class="tab-count" id="count-synclog">0</span>
+            </button>
+          </div>
+
+          <!-- Tab 1: Customers & Balances -->
+          <div class="tab-panel active" id="panel-customers" role="tabpanel" aria-labelledby="tab-customers">
+            <div class="summary-strip">
+              <div class="summary-card summary-highlight">
+                <span class="summary-label">Total Outstanding Udhaar</span>
+                <strong class="summary-value mono" id="summary-total-outstanding">Rs. 0</strong>
+                <span class="summary-sub">Calculated live from SQL transactions</span>
+              </div>
+              <div class="summary-card">
+                <span class="summary-label">Active Customers</span>
+                <strong class="summary-value mono" id="summary-customer-count">0</strong>
+                <span class="summary-sub">UUID-keyed local records</span>
+              </div>
+              <div class="summary-card">
+                <span class="summary-label">Ledger Entries</span>
+                <strong class="summary-value mono" id="summary-txn-count">0</strong>
+                <span class="summary-sub">Append-only credits &amp; payments</span>
+              </div>
+              <div class="summary-card">
+                <span class="summary-label">Open Reminders</span>
+                <strong class="summary-value mono" id="summary-overdue-count">0</strong>
+                <span class="summary-sub">Accounts needing follow-up</span>
+              </div>
+            </div>
+
+            <div class="ledger-toolbar">
+              <div class="search-wrap">
+                <label class="sr-only" for="customer-search">Search customers</label>
+                <input type="search" id="customer-search" class="input-field"
+                  placeholder="Search customer by name or phone..." />
+              </div>
+
+              <form class="add-customer-form" id="add-customer-form" novalidate>
+                <label class="sr-only" for="new-customer-name">Customer name</label>
+                <input type="text" id="new-customer-name" class="input-field" placeholder="New customer name*"
+                  required />
+                <label class="sr-only" for="new-customer-phone">Phone number (optional)</label>
+                <input type="tel" id="new-customer-phone" class="input-field" placeholder="Phone (optional)" />
+                <button type="submit" class="btn btn-primary">+ Add Customer</button>
+              </form>
+            </div>
+
+            <!-- Inline Quick Transaction Drawer -->
+            <form class="quick-txn-form" id="quick-txn-form" hidden>
+              <div class="quick-txn-header">
+                <h4 id="quick-txn-title">Record Transaction</h4>
+                <button type="button" class="btn btn-ghost btn-xs" id="quick-txn-cancel">Cancel</button>
+              </div>
+              <input type="hidden" id="quick-txn-customer-id" />
+              <input type="hidden" id="quick-txn-type" />
+              <div class="quick-txn-fields">
+                <div class="form-group">
+                  <label for="quick-txn-amount">Amount (Rs.)*</label>
+                  <input type="number" id="quick-txn-amount" class="input-field mono" min="1" step="0.01"
+                    placeholder="e.g. 500" required />
+                </div>
+                <div class="form-group">
+                  <label for="quick-txn-note">Item Note (optional)</label>
+                  <input type="text" id="quick-txn-note" class="input-field"
+                    placeholder="e.g. 10kg flour, sugar, cash received" />
+                </div>
+                <div class="form-group">
+                  <label for="quick-txn-date">Date</label>
+                  <input type="date" id="quick-txn-date" class="input-field mono" />
+                </div>
+                <div class="form-group form-group-submit">
+                  <button type="submit" class="btn btn-primary" id="quick-txn-submit">Save Entry</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="customer-list" id="customer-list" aria-live="polite"></div>
+          </div>
+
+          <!-- Tab 2: Customer Statement -->
+          <div class="tab-panel" id="panel-statement" role="tabpanel" aria-labelledby="tab-statement" hidden>
+            <div class="statement-controls">
+              <div class="statement-selector-wrap">
+                <label for="statement-customer-select">Select Customer</label>
+                <select id="statement-customer-select" class="input-field"></select>
+              </div>
+              <div class="statement-summary" id="statement-summary"></div>
+            </div>
+            <div class="table-wrap">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Item Note</th>
+                    <th class="num">Amount</th>
+                    <th class="num">Running Balance</th>
+                    <th>Sync Status</th>
+                  </tr>
+                </thead>
+                <tbody id="statement-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 3: Overdue Reminders -->
+          <div class="tab-panel" id="panel-reminders" role="tabpanel" aria-labelledby="tab-reminders" hidden>
+            <div class="reminders-header">
+              <p>Customers whose balances require follow-up. Tap once to mark a reminder done or reopen it — works
+                completely offline.</p>
+            </div>
+            <div class="reminder-list" id="reminder-list"></div>
+          </div>
+
+          <!-- Tab 4: Sync Activity Log -->
+          <div class="tab-panel" id="panel-synclog" role="tabpanel" aria-labelledby="tab-synclog" hidden>
+            <div class="synclog-header">
+              <div>
+                <h4>Idempotent PostgreSQL Upsert Log</h4>
+                <p>Every local record carries a device-generated UUID and uploads via
+                  <code>INSERT ... ON CONFLICT (id) DO UPDATE</code> so retries never duplicate rows.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="synclog-trigger-btn">Run Sync Now</button>
+            </div>
+            <div class="synclog-list" id="synclog-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- System Architecture & Sync Protocol (Dark Showcase Band) -->
+    <section class="section section-dark" id="architecture" aria-labelledby="arch-title">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <p class="section-kicker">System Architecture</p>
+          <h2 id="arch-title">Local-First Engine, Shared PostgreSQL Schema</h2>
+          <p class="section-lead">
+            The shopkeeper's phone is the primary database. The cloud is a backup and multi-device sync target running
+            the exact same PostgreSQL schema.
+          </p>
+        </div>
+
+        <!-- Airweave Figma-Inspired Animated Circuit Hub Diagram -->
+        <div class="airweave-hub" aria-label="Animated Udhaar Khata data flow hub">
+          <svg class="airweave-traces" viewBox="0 0 960 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M120 64 H320 Q360 64 360 104 V140 H440" stroke="rgba(148,163,184,0.22)" stroke-width="1.6" />
+            <path d="M120 216 H320 Q360 216 360 176 V140 H440" stroke="rgba(148,163,184,0.22)" stroke-width="1.6" />
+            <path d="M520 140 H600 V104 Q600 64 640 64 H840" stroke="rgba(148,163,184,0.22)" stroke-width="1.6" />
+            <path d="M520 140 H600 V176 Q600 216 640 216 H840" stroke="rgba(148,163,184,0.22)" stroke-width="1.6" />
+            <path class="trace-pulse pulse-1" d="M120 64 H320 Q360 64 360 104 V140 H440" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" />
+            <path class="trace-pulse pulse-2" d="M120 216 H320 Q360 216 360 176 V140 H440" stroke="#818cf8" stroke-width="2.4" stroke-linecap="round" />
+            <path class="trace-pulse pulse-3" d="M520 140 H600 V104 Q600 64 640 64 H840" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" />
+            <path class="trace-pulse pulse-4" d="M520 140 H600 V176 Q600 216 640 216 H840" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+
+          <div class="hub-col hub-col-left">
+            <div class="hub-node">
+              <span class="hub-node-badge badge-emerald">PWA</span>
+              <strong>Phone Offline Cache</strong>
+              <span class="mono">sw.js &middot; 0ms load</span>
+            </div>
+            <div class="hub-node">
+              <span class="hub-node-badge badge-violet">AI</span>
+              <strong>NL Entry Parser</strong>
+              <span class="mono">"Ali took flour 500"</span>
+            </div>
+          </div>
+
+          <div class="hub-center">
+            <div class="hub-core-ring">
+              <div class="hub-core">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>
+                </svg>
+                <strong>PGlite Core</strong>
+                <span class="mono">UUID Ledger</span>
+              </div>
+            </div>
+            <div class="hub-callout mono">ON CONFLICT (id) DO UPDATE</div>
+          </div>
+
+          <div class="hub-col hub-col-right">
+            <div class="hub-node">
+              <span class="hub-node-badge badge-blue">SQL</span>
+              <strong>Docker / Neon PG</strong>
+              <span class="mono">POST /api/sync</span>
+            </div>
+            <div class="hub-node">
+              <span class="hub-node-badge badge-amber">MCP</span>
+              <strong>DBeaver &amp; Context7</strong>
+              <span class="mono">Live inspection</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-grid">
+          <article class="arch-card arch-offline">
+            <div class="arch-card-head">
+              <span class="arch-pill pill-amber">Offline Mode (Primary)</span>
+              <span class="arch-net">Network: None after first load</span>
+            </div>
+            <div class="arch-stack">
+              <div class="arch-layer">
+                <span class="layer-tag">Interface</span>
+                <strong>Installable PWA (HTML, CSS, JS)</strong>
+                <p>Served instantaneously from the device cache via a Service Worker.</p>
+              </div>
+              <div class="arch-arrow" aria-hidden="true">&darr;</div>
+              <div class="arch-layer">
+                <span class="layer-tag">Local Database</span>
+                <strong>PGlite (PostgreSQL in WebAssembly)</strong>
+                <p>Full SQL engine running inside the browser, persisted to device storage.</p>
+              </div>
+              <div class="arch-arrow" aria-hidden="true">&darr;</div>
+              <div class="arch-layer">
+                <span class="layer-tag">Data Flow</span>
+                <strong>All Reads &amp; Writes Local</strong>
+                <p>New rows receive a device UUID and <code>synced = false</code> with zero latency.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="arch-card arch-online">
+            <div class="arch-card-head">
+              <span class="arch-pill pill-forest">Online Mode (Backup &amp; Sync)</span>
+              <span class="arch-net">Network: Only during sync</span>
+            </div>
+            <div class="arch-stack">
+              <div class="arch-layer">
+                <span class="layer-tag">Static Hosting</span>
+                <strong>GitHub Pages or Netlify</strong>
+                <p>Same zero-cost PWA bundle updated cleanly in the background.</p>
+              </div>
+              <div class="arch-arrow" aria-hidden="true">&darr;</div>
+              <div class="arch-layer">
+                <span class="layer-tag">Cloud Database</span>
+                <strong>PostgreSQL (Docker / Neon Free Tier)</strong>
+                <p>Identical 3-table schema; inspectable during development with DBeaver or MCP.</p>
+              </div>
+              <div class="arch-arrow" aria-hidden="true">&darr;</div>
+              <div class="arch-layer">
+                <span class="layer-tag">Data Flow</span>
+                <strong>Push Unsynced &amp; Pull Deltas</strong>
+                <p>Uploads unsynced rows via upsert and pulls remote updates using <code>updated_at</code>.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4-Step Duplicate-Safe Sync Protocol -->
+        <div class="sync-protocol">
+          <div class="sync-protocol-head">
+            <h3>4-Step Duplicate-Safe Sync Protocol</h3>
+            <span class="mono sync-protocol-tag">INSERT ... ON CONFLICT (id) DO UPDATE</span>
+          </div>
+          <div class="sync-steps">
+            <article class="sync-step">
+              <span class="step-num">01</span>
+              <h4>Local Write</h4>
+              <p>Every offline customer, credit, payment, or reminder is saved in PGlite with a device UUID and
+                <code>synced = false</code>.</p>
+            </article>
+            <article class="sync-step">
+              <span class="step-num">02</span>
+              <h4>Idempotent Upsert</h4>
+              <p>On reconnect, unsynced rows upload via <code>INSERT ... ON CONFLICT (id) DO UPDATE</code>. Retries
+                after dropped connections never duplicate data.</p>
+            </article>
+            <article class="sync-step">
+              <span class="step-num">03</span>
+              <h4>Mark Synced</h4>
+              <p>Once Cloud PostgreSQL acknowledges the batch, local rows are updated to <code>synced = true</code> and
+                the "Last synced" timestamp updates.</p>
+            </article>
+            <article class="sync-step">
+              <span class="step-num">04</span>
+              <h4>Conflict-Free Pull</h4>
+              <p>Transactions are append-only (never edited), so they never conflict. Customer edits resolve via latest
+                <code>updated_at</code>.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Free Stack Pills -->
+        <div class="stack-bar" aria-label="Technology stack">
+          <span class="stack-label">100% Free Stack:</span>
+          <span class="stack-pill">HTML / CSS / JS</span>
+          <span class="stack-pill">PWA + Service Worker</span>
+          <span class="stack-pill">PGlite (WASM PostgreSQL)</span>
+          <span class="stack-pill">PostgreSQL (Docker / Neon)</span>
+          <span class="stack-pill">GitHub Pages / Netlify</span>
+          <span class="stack-pill">DBeaver</span>
+          <span class="stack-pill">Git &amp; GitHub</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive PostgreSQL Schema Explorer -->
+    <section class="section" id="schema" aria-labelledby="schema-title">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <p class="section-kicker">Database Design</p>
+          <h2 id="schema-title">Interactive PostgreSQL Schema Explorer</h2>
+          <p class="section-lead">
+            The exact same three tables run inside PGlite on the phone and in Cloud PostgreSQL. Device-generated UUID
+            primary keys eliminate ID collisions across devices.
+          </p>
+        </div>
+
+        <div class="schema-explorer">
+          <div class="schema-tabs" role="tablist" aria-label="Database tables and queries">
+            <button type="button" class="schema-tab active" role="tab" aria-selected="true"
+              data-schema="customers">customers</button>
+            <button type="button" class="schema-tab" role="tab" aria-selected="false"
+              data-schema="transactions">transactions</button>
+            <button type="button" class="schema-tab" role="tab" aria-selected="false"
+              data-schema="reminders">reminders</button>
+            <button type="button" class="schema-tab" role="tab" aria-selected="false"
+              data-schema="balance_query">Balance SQL Query</button>
+          </div>
+
+          <div class="schema-body" id="schema-body">
+            <!-- Dynamically populated by js/app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials (Shopkeeper Field Feedback) -->
+    <section class="section section-alt" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <p class="section-kicker">Shopkeeper Stories</p>
+          <h2 id="testimonials-title">Trusted by Neighbourhood Shopkeepers</h2>
+          <p class="section-lead">
+            Designed from real shop-floor interviews where speed, zero signal, and dispute-free balances matter most.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <p class="testimonial-quote">
+              "Before Udhaar Khata, I spent 30 minutes every night adding up paper pages. Now I type one line when a
+              customer takes flour and see the exact balance even when mobile data is down."
+            </p>
+            <div class="testimonial-author">
+              <span class="t-avatar av-green" aria-hidden="true">HA</span>
+              <div>
+                <strong>Haji Akram</strong>
+                <span>General Store Owner &middot; Gujranwala</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <p class="testimonial-quote">
+              "Customers never argue over totals anymore because I can open their full statement in two taps and show
+              every date, item, and payment clearly."
+            </p>
+            <div class="testimonial-author">
+              <span class="t-avatar av-amber" aria-hidden="true">SN</span>
+              <div>
+                <strong>Sadia Noor</strong>
+                <span>Bakery &amp; Dairy Shop &middot; Multan</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <p class="testimonial-quote">
+              "My old notebook got soaked in the rain last summer. Knowing every entry backs up automatically to
+              PostgreSQL whenever Wi-Fi connects gives me complete peace of mind."
+            </p>
+            <div class="testimonial-author">
+              <span class="t-avatar av-slate" aria-hidden="true">RK</span>
+              <div>
+                <strong>Rashid Khan</strong>
+                <span>Mobile &amp; Hardware Counter &middot; Peshawar</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent Zero-Cost Pricing -->
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <p class="section-kicker">Pricing</p>
+          <h2 id="pricing-title">100% Free Open Stack — Zero Subscriptions</h2>
+          <p class="section-lead">
+            Small shopkeepers should never have to pay monthly SaaS fees just to track daily credit. Udhaar Khata runs
+            entirely on free tiers and open-source PostgreSQL.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <div class="pricing-head">
+              <span class="pricing-badge">Device-Only Mode</span>
+              <h3>Shopkeeper Offline</h3>
+              <div class="pricing-price"><strong class="mono">Rs. 0</strong> <span>/ forever</span></div>
+              <p>Everything needed to replace paper notebooks on any ordinary Android phone.</p>
+            </div>
+            <ul class="pricing-features">
+              <li>Installable PWA with offline Service Worker</li>
+              <li>Local PGlite PostgreSQL database on device</li>
+              <li>Unlimited customers, credits &amp; payments</li>
+              <li>Live SQL-calculated balances &amp; statements</li>
+              <li>Natural-language quick entry with confirmation</li>
+            </ul>
+            <a href="#demo" class="btn btn-secondary btn-lg pricing-cta">Try Offline Demo</a>
+          </article>
+
+          <article class="pricing-card pricing-card-featured">
+            <div class="pricing-head">
+              <span class="pricing-badge pricing-badge-featured">Recommended</span>
+              <h3>Cloud Sync + Backup</h3>
+              <div class="pricing-price"><strong class="mono">Rs. 0</strong> <span>/ free tier</span></div>
+              <p>Automatic backup and multi-device sync powered by free-tier managed PostgreSQL.</p>
+            </div>
+            <ul class="pricing-features">
+              <li>Everything in Shopkeeper Offline</li>
+              <li>Docker or Neon free-tier PostgreSQL</li>
+              <li>Duplicate-safe <code>ON CONFLICT (id)</code> upserts</li>
+              <li>Multi-device delta sync via <code>updated_at</code></li>
+              <li>Inspectable via DBeaver &amp; Antigravity MCP</li>
+            </ul>
+            <a href="#early-access" class="btn btn-primary btn-lg pricing-cta">Get Setup Guide</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <p class="section-kicker">FAQ</p>
+          <h2 id="faq-title">Frequently Asked Questions</h2>
+          <p class="section-lead">
+            Clear answers about offline reliability, cloud sync safety, and running Udhaar Khata on low-cost phones.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="risk-item" open>
+            <summary>
+              <span class="risk-title">Does Udhaar Khata really work with zero internet?</span>
+              <span class="risk-tag">Offline PWA</span>
+            </summary>
+            <p>Yes. After the first load, the Service Worker caches the entire app shell and PGlite stores all
+              customers, transactions, and reminders directly on the phone. You can switch to Airplane Mode and record
+              entries with 0ms latency.</p>
+          </details>
+          <details class="risk-item">
+            <summary>
+              <span class="risk-title">What happens if the internet drops halfway through syncing?</span>
+              <span class="risk-tag">Sync Safety</span>
+            </summary>
+            <p>Every record has a device-generated UUID primary key and uploads via
+              <code>INSERT ... ON CONFLICT (id) DO UPDATE</code>. Retrying an interrupted sync simply updates the same
+              UUID row — it can never create duplicate charges.</p>
+          </details>
+          <details class="risk-item">
+            <summary>
+              <span class="risk-title">Can a customer's balance ever go out of sync with their history?</span>
+              <span class="risk-tag">Data Integrity</span>
+            </summary>
+            <p>No. Balances are never stored as a mutable number. Every balance is computed live from append-only
+              transactions using <code>SUM(CASE WHEN type = 'credit' THEN amount ELSE -amount END)</code>.</p>
+          </details>
+          <details class="risk-item">
+            <summary>
+              <span class="risk-title">How do I install it on an Android phone?</span>
+              <span class="risk-tag">Installation</span>
+            </summary>
+            <p>Open the hosted URL in Chrome on Android, tap the menu, and choose <strong>Add to Home screen / Install
+                app</strong>. It launches full-screen like a native app without needing the Play Store.</p>
+          </details>
+          <details class="risk-item">
+            <summary>
+              <span class="risk-title">Does the natural-language entry save automatically?</span>
+              <span class="risk-tag">AI Safety</span>
+            </summary>
+            <p>Never without confirmation. Typing a sentence like <code>"Ali took flour for 500"</code> only pre-fills
+              the parsed preview; the shopkeeper always reviews and taps <strong>Confirm &amp; Save Entry</strong>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Email CTA Banner -->
+    <section class="section" id="early-access" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-copy">
+            <p class="cta-kicker">Pilot Program &amp; Open-Source Release</p>
+            <h2 id="cta-title">Ready to replace paper udhaar notebooks?</h2>
+            <p>
+              Leave your email to get the free Udhaar Khata deployment guide, PostgreSQL schema templates, and Android
+              PWA test link.
+            </p>
+          </div>
+          <form class="cta-form" id="email-cta-form" novalidate>
+            <label class="sr-only" for="cta-email-input">Email address</label>
+            <input type="email" id="cta-email-input" class="input-field cta-input" placeholder="shopkeeper@example.com"
+              autocomplete="email" required />
+            <button type="submit" class="btn btn-primary btn-lg cta-submit">Get Free Access</button>
+            <p class="cta-feedback" id="cta-feedback" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modern Dark Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Udhaar Khata</strong>
+        <p>Forward Deployed Engineering (AI) &middot; Offline-first credit ledger built on PostgreSQL (PGlite + Docker /
+          Neon).</p>
+      </div>
+      <div class="footer-meta">
+        <span class="sw-status" id="sw-status-badge" role="status" aria-live="polite">
+          <span class="sw-dot" aria-hidden="true"></span>
+          <span id="sw-status-text">Checking Service Worker...</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom Overlay Bar (Scroll-Walking Mascot + Section Pill + SR Logo) -->
+  <a href="#demo" class="corner-mascot" id="corner-mascot" aria-label="Jump to Live Udhaar Khata Ledger"
+    title="Try Live Ledger">
+    <svg class="mascot-svg" width="84" height="84" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true">
+      <!-- Ground shadow -->
+      <ellipse class="mascot-shadow" id="mascot-shadow" cx="48" cy="86" rx="20" ry="4" fill="rgba(15, 23, 42, 0.15)" />
+      <!-- Floating amber credit card -->
+      <g class="mascot-card-left" id="mascot-card-left">
+        <rect x="8" y="34" width="16" height="11" rx="2.5" transform="rotate(-16 8 34)" fill="#fffbeb" stroke="#f59e0b"
+          stroke-width="1.6" />
+        <line x1="12" y1="38" x2="20" y2="35.8" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round" />
+      </g>
+      <!-- Floating emerald payment card -->
+      <g class="mascot-card-right" id="mascot-card-right">
+        <rect x="70" y="30" width="16" height="11" rx="2.5" transform="rotate(14 70 30)" fill="#ecfdf5" stroke="#10b981"
+          stroke-width="1.6" />
+        <line x1="73" y1="35" x2="82" y2="37.2" stroke="#10b981" stroke-width="1.4" stroke-linecap="round" />
+      </g>
+      <!-- Articulated walking character -->
+      <g class="mascot-runner" id="mascot-runner">
+        <!-- Back leg (pivots at hip 46,61) -->
+        <g id="mascot-leg-back">
+          <path d="M46 61 L40 72 L35 80" stroke="#334155" stroke-width="5.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M35 80 L40 81" stroke="#0f766e" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <!-- Front leg (pivots at hip 50,61) -->
+        <g id="mascot-leg-front">
+          <path d="M50 61 L55 71 L58 80" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M58 80 L64 80" stroke="#0f766e" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <!-- Upper body -->
+        <g id="mascot-torso">
+          <!-- Backpack -->
+          <rect x="33" y="42" width="11" height="18" rx="5" fill="#0f766e" />
+          <!-- Torso -->
+          <path d="M43 42 C43 39 55 39 56 44 L55 62 L42 62 Z" fill="#1e293b" />
+          <!-- Tie / shirt accent -->
+          <path d="M48 41 L51 41 L50 51 L48 51 Z" fill="#ffffff" />
+          <path d="M49 43 L50 50" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" />
+          <!-- Head -->
+          <circle cx="51" cy="30" r="8.5" fill="#475569" />
+          <path d="M43 28 C44 21 57 20 59 27 C55 25 47 25 43 28 Z" fill="#0f172a" />
+          <!-- Holding ledger book -->
+          <rect x="46" y="47" width="16" height="12" rx="2.5" fill="#cbd5e1" stroke="#334155" stroke-width="1.2" />
+          <line x1="49" y1="51" x2="59" y2="51" stroke="#475569" stroke-width="1.3" stroke-linecap="round" />
+          <line x1="49" y1="55" x2="56" y2="55" stroke="#475569" stroke-width="1.3" stroke-linecap="round" />
+          <!-- Swinging arm with phone (pivots at shoulder 54,44) -->
+          <g id="mascot-arm-front">
+            <path d="M54 44 L64 41 L66 36" stroke="#1e293b" stroke-width="4" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <rect x="63" y="29" width="6" height="9.5" rx="1.5" fill="#0f172a" />
+            <rect x="64.2" y="30.8" width="3.6" height="5.5" rx="0.6" fill="#34d399" />
+          </g>
+        </g>
+      </g>
+    </svg>
+  </a>
+
+  <!-- Floating Bottom-Center Scroll Section Pill -->
+  <div class="section-dock" id="section-dock">
+    <div class="section-dock-menu" id="section-dock-menu" hidden role="menu" aria-label="Jump to page section">
+      <a href="#top" class="dock-menu-item" role="menuitem" data-section-link="top"><span class="mono">00</span>
+        Overview</a>
+      <a href="#problem-solution" class="dock-menu-item" role="menuitem" data-section-link="problem-solution"><span
+          class="mono">01</span> The Problem</a>
+      <a href="#demo" class="dock-menu-item" role="menuitem" data-section-link="demo"><span class="mono">02</span> Live
+        Ledger</a>
+      <a href="#architecture" class="dock-menu-item" role="menuitem" data-section-link="architecture"><span
+          class="mono">03</span> How It Works</a>
+      <a href="#schema" class="dock-menu-item" role="menuitem" data-section-link="schema"><span class="mono">04</span>
+        SQL Schema</a>
+      <a href="#testimonials" class="dock-menu-item" role="menuitem" data-section-link="testimonials"><span
+          class="mono">05</span> Testimonials</a>
+      <a href="#pricing" class="dock-menu-item" role="menuitem" data-section-link="pricing"><span class="mono">06</span>
+        Pricing</a>
+      <a href="#faq" class="dock-menu-item" role="menuitem" data-section-link="faq"><span class="mono">07</span> FAQ</a>
+    </div>
+    <button type="button" class="section-dock-pill" id="section-dock-pill" aria-expanded="false"
+      aria-controls="section-dock-menu">
+      <span class="dock-num mono" id="dock-num">00</span>
+      <span class="dock-label" id="dock-label">Overview</span>
+    </button>
+  </div>
+
+  <!-- Floating Bottom-Right Borderless SR Logo -->
+  <a href="#top" class="corner-logo" id="corner-logo" aria-label="SR SOLEH — Back to top" title="Built by SR SOLEH">
+    <img src="./assets/logo.png" alt="SR SOLEH Logo" />
+  </a>
+
+  <script type="module" src="./js/app.js?v=14"></script>
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "udhaar-khata",
+  "version": "1.0.0",
+  "description": "Offline-first credit ledger PWA for small shops, built on PostgreSQL (PGlite + Docker/Neon) using an Antigravity agentic workflow.",
+  "private": true,
+  "scripts": {
+    "css": "npx @tailwindcss/cli -i ./src/input.css -o ./styles.css --minify",
+    "start": "node scripts/serve.mjs",
+    "lint": "node scripts/lint.mjs",
+    "build": "npm run css && node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
